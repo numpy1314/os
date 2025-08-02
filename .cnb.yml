@@ -5,3 +5,22 @@ $:
       services:
         - vscode
         - docker
+
+main:
+  push:
+    - stages:
+      - name: release 上传附件
+        image: cnbcool/attachments:latest
+        settings:
+          tag: qemu-7.0.0
+          attachments:
+            - "./attachments/qemu-7.0.0.tar.xz"
+            - "./attachments/qemu-7.0.0.tar.xz.sha256"
+      - name: release 上传附件
+        image: cnbcool/attachments:latest
+        settings:
+          tag: musl
+          attachments:
+            - "./attachments/riscv64-linux-musl-cross.tgz"
+            - "./attachments/aarch64-linux-musl-cross.tgz"
+            - "./attachments/x86_64-linux-musl-cross.tgz"
