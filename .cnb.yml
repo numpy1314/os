@@ -1,0 +1,7 @@
+$:
+  vscode:
+    - docker:
+        build: Dockerfile
+      services:
+        - vscode
+        - docker
