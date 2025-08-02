@@ -9,6 +9,16 @@ $:
 main:
   push:
     - stages:
+      - name: 生成相应的描述
+        script: cat ./attachments/qemu-7.0.0.tar.xz.sha256
+        exports:
+          info: TAG_DESCRIPTION    
+      - name: 创建 release
+        type: git:release
+        options:
+          overlying: true
+          tag: qemu-7.0.0
+          description: ${TAG_DESCRIPTION}
       - name: release 上传附件
         image: cnbcool/attachments:latest
         settings:
@@ -16,6 +26,11 @@ main:
           attachments:
             - "./attachments/qemu-7.0.0.tar.xz"
             - "./attachments/qemu-7.0.0.tar.xz.sha256"
+      - name: 创建 release
+        type: git:release
+        options:
+          overlying: true
+          tag: musl
       - name: release 上传附件
         image: cnbcool/attachments:latest
         settings:
