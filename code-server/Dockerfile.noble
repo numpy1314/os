@@ -1,0 +1,18 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list.d/ubuntu.sources && \
+    apt update && \
+    apt-get install -y --no-install-recommends curl ca-certificates && \
+    curl -fsSL https://code-server.dev/install.sh | sh && \
+    apt clean && apt autoremove --purge -y && rm -rf /var/lib/apt/lists/*
+
+RUN code-server --install-extension rust-lang.rust-analyzer \
+    --install-extension fill-labs.dependi \
+    --install-extension formulahendry.code-runner \
+    --install-extension tamasfe.even-better-toml \
+    --install-extension cnbcool.cnb-welcome \
+    --install-extension redhat.vscode-yaml \
+    --install-extension cloudstudio.live-server \
+    --install-extension EditorConfig.EditorConfig
