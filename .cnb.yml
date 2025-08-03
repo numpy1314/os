@@ -8,6 +8,8 @@ $:
 
 main:
   push:
-    - stages:
+    - services:
+        - docker
+      stages:
       - name: 自动构建所有镜像
         script: bash build.sh
