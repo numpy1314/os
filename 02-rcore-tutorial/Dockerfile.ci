@@ -68,3 +68,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
     RUSTUP_UPDATE_ROOT="https://rsproxy.cn/rustup" \
     CARGO_HTTP_MULTIPLEXING="false" \
     PATH="/usr/local/cargo/bin:$PATH"
+
+RUN cargo install cargo-binutils; \
+    rustup target add riscv64gc-unknown-none-elf; \
+    rustup component add rust-src; \
+    rustup component add llvm-tools-preview; \
+    rustup component add rustfmt; \
+    rustup component add clippy;
