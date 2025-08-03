@@ -49,7 +49,7 @@ deploy_files() {
             if [ -s "$OLD_JSON" ]; then
                 log_info "Merging $OLD_JSON with new data..."
                 jq --argjson new "$(cat "$NEW_JSON")" --arg branch "$CNB_BRANCH" \
-                   '.[$branch] = $new[$branch]' "$OLD_JSON" > "$TMP_JSON" &&
+                   '.[$branch] = $new[$branch] | to_entries | sort_by(.key) | from_entries' "$OLD_JSON" > "$TMP_JSON" &&
                    mv "$TMP_JSON" "$OLD_JSON"
             else
                 log_warn "$OLD_JSON not found or empty. Using new data..."
