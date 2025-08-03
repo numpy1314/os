@@ -1,0 +1,73 @@
+#!/bin/sh
+
+set -x
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+log_info() { printf "${GREEN}[INFO]${NC} %s\n" "$1"; }
+log_warn() { printf "${YELLOW}[WARN]${NC} %s\n" "$1"; }
+log_debug() { printf "${BLUE}[DEBUG]${NC} %s\n" "$1"; }
+log_error() { printf "${RED}[ERROR]${NC} %s\n" "$1"; }
+
+
+[ -d "$PLUGIN_BUILD_DIR" ] || log_error "'$BUILD_DIR' directory not exist" && exit 1
+PLUGIN_BUILD_DIR=${PLUGIN_BUILD_DIR%/}
+
+COMMIT_MESSAGE="Deploy to gh-pages - ${CNB_COMMIT_SHORT} (from $(git branch --show-current))"
+
+log_info "Deploying to Github Pages..."
+log_info "repository : $CNB_REPO_URL_HTTPS"
+log_info "commit_id_short : $CNB_COMMIT_SHORT"
+log_info "branch : $CNB_BRANCH"
+log_info "build_dir: $PLUGIN_BUILD_DIR"
+log_info "target_branch: gh-pages"
+log_info "keep_history: true"
+log_info "commit_message : $COMMIT_MESSAGE"
+log_info ""
+
+TEMP_DIR="$HOME/gh-pages-deploy-temp-$$" && log_info "Temp Directory: $TEMP_DIR"
+mkdir -p "$TEMP_DIR"
+cp -R "$PLUGIN_BUILD_DIR"/* "$TEMP_DIR/"
+
+git clean -fd
+git fetch origin gh-pages
+git checkout gh-pages
+
+log_info "Moving rank log files..." && find "$TEMP_DIR"/ -name "*.txt" -type f -exec mv {} . \;
+
+log_info "Mergeing latest.json..."
+NEW_JSON="$TEMP_DIR/latest.json"
+OLD_JSON="latest.json"
+
+if [ -s "$OLD_JSON" ]; then
+  log_info "Existing $OLD_JSON found, merging with new data..."
+
+  NEW_FILE=$(jq -r --arg branch "$CURRENT_BRANCH" '.[$branch]' "$NEW_JSON" 2>/dev/null || echo "")
+  OLD_FILE=$(jq -r --arg branch "$CURRENT_BRANCH" '.[$branch] // empty' "$OLD_JSON")
+
+  if [ -n "$OLD_FILE" ] && [ "$OLD_FILE" != "$NEW_FILE" ] && [ -f "$OLD_FILE" ]; then
+      log_info "Deleting old log file: $OLD_FILE" && rm -f "$OLD_FILE"
+  fi
+
+  jq --argjson new_data "$(cat "$NEW_JSON")" \
+      --arg branch "$CURRENT_BRANCH" \
+      '.[$branch] = $new_data[$branch]' "$OLD_JSON" > "$TMP_JSON"
+
+  log_info "Updated $CURRENT_BRANCH in $OLD_JSON" && mv "$TMP_JSON" "$OLD_JSON"
+else
+  log_warn "$OLD_JSON not found or empty. Using new data..."
+  log_info "$OLD_JSON created from new data" && cp "$NEW_JSON" "$OLD_JSON"
+fi
+
+log_info "Cleaning up temp directory..." && rm -rf "$TEMP_DIR"
+
+git add latest.json
+git add -u ./2025_*.txt
+git commit -m "$COMMIT_MESSAGE"
+git push origin gh-pages
+
+log_info "Done!"
