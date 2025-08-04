@@ -34,8 +34,8 @@ COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-
 COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-rust-noble /root/.local/share/code-server /root/.local/share/code-server
 COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-rust-noble /root/.config/code-server /root/.config/code-server
 
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-noble $RUSTUP_HOME $RUSTUP_HOME
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-noble $CARGO_HOME $CARGO_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble $RUSTUP_HOME $RUSTUP_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble $CARGO_HOME $CARGO_HOME
 COPY --from=builder /opt/musl /opt/musl
 
 RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list.d/ubuntu.sources && \

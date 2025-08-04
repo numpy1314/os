@@ -16,10 +16,9 @@ NC='\033[0m'
 
 log_info() { printf "${GREEN}[INFO]${NC} %s\n" "$1"; }
 log_error() { printf "${RED}[ERROR]${NC} %s\n" "$1"; }
-log_debug() { printf "${BLUE}[DEBUG]${NC} %s\n" "$1"; }
 
 # 运行测试
-log_debug "Run tests"
+log_info "Run tests"
 chmod -R +x scripts/
 ./scripts/total-test.sh > /tmp/arceos.log
 

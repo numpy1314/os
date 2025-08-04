@@ -36,8 +36,8 @@ RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" 
 COPY config.toml /root/.cargo/config.toml
 COPY 03-oscamp-arceos/autograding.sh /bin/autograding.sh
 
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-noble $RUSTUP_HOME $RUSTUP_HOME
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-noble $CARGO_HOME $CARGO_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble $RUSTUP_HOME $RUSTUP_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble $CARGO_HOME $CARGO_HOME
 COPY --from=builder /opt/musl /opt/musl
 
 ENV RUSTUP_HOME=/usr/local/rustup \
