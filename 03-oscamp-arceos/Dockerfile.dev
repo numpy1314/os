@@ -43,7 +43,7 @@ RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" 
     apt-get install -y --no-install-recommends \
         build-essential libclang-dev libssl-dev pkg-config \
         qemu-system-misc dosfstools libz-dev sudo \
-        jq curl ca-certificates wget unzip lsof nload htop net-tools dnsutils xxd \
+        jq curl ca-certificates wget unzip lsof nload htop net-tools dnsutils xxd mtools \
         git neovim zsh openssh-server \
     && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/*
 
