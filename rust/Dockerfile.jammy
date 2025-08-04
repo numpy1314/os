@@ -35,7 +35,7 @@ RUN set -eux; \
     rm rustup-init && \
     chmod -R a+w $RUSTUP_HOME $CARGO_HOME && \
     . /usr/local/cargo/env && \
-    cargo install cargo-binutils
+    cargo install cargo-binutils --locked
 
 RUN rustc --version && cargo --version && rustup --version
 
