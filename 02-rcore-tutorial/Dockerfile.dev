@@ -44,8 +44,8 @@ COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-
 COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-rust-jammy /root/.local/share/code-server /root/.local/share/code-server
 COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:code-server-rust-jammy /root/.config/code-server /root/.config/code-server
 
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy $RUSTUP_HOME $RUSTUP_HOME
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy $CARGO_HOME $CARGO_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.80.0-nightly-20240502-jammy $RUSTUP_HOME $RUSTUP_HOME
+COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.80.0-nightly-20240502-jammy $CARGO_HOME $CARGO_HOME
 
 COPY --from=builder /usr/local/bin/qemu-system-riscv64 /usr/local/bin/
 COPY --from=builder /usr/local/bin/qemu-riscv64 /usr/local/bin/
