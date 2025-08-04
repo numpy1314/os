@@ -15,6 +15,12 @@ docker build -f rust/Dockerfile.noble -t docker.cnb.cool/prevailna/learning-dock
 docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-noble
 docker build -f rust/Dockerfile.jammy -t docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy .
 docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy
+# 2.1 rust1.83.0-nightly-20240904
+docker build -f rust/Dockerfile.noble --build-arg RUST_VER=nightly-2024-09-04 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble .
+docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-noble
+# 2.2 rust1.80.0-nightly-20240502
+docker build -f rust/Dockerfile.jammy --build-arg RUST_VER=nightly-2024-05-02 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.80.0-nightly-20240502-jammy .
+docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.80.0-nightly-20240502-jammy
 
 # 3. rustlings
 docker build -f 01-rustlings/Dockerfile.dev -t docker.cnb.cool/prevailna/learning-docker/project-3-env:rustlings-dev .
