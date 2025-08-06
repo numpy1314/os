@@ -1,4 +1,4 @@
-FROM ubuntu:24.04 as base
+FROM ubuntu:24.04 AS base
 
 RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list.d/ubuntu.sources && \
     apt-get update && \
@@ -8,7 +8,7 @@ RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" 
     && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/*
 
 
-FROM base as build-qemu
+FROM base AS build-qemu
 ARG QEMU_VER=7.0.0
 # WORKDIR /root
 # RUN git clone https://mirrors.tuna.tsinghua.edu.cn/git/qemu.git -b v${QEMU_VER} --depth 1 && \
