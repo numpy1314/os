@@ -76,3 +76,115 @@ main:
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:oscamp-arceos-dev
             docker build -f 03-oscamp-arceos/Dockerfile.ci -t docker.cnb.cool/prevailna/learning-docker/project-3-env:oscamp-arceos-ci .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:oscamp-arceos-ci
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-7.0.0.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_7_0_0
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-7.0.0
+            description: ${TAG_DESCRIPTION_7_0_0}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-7.0.0
+            attachments:
+              - "./attachments/qemu-7.0.0.tar.xz"
+              - "./attachments/qemu-7.0.0.tar.xz.sha256"
+
+        # QEMU 7.2.19
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-7.2.19.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_7_2_19
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-7.2.19
+            description: ${TAG_DESCRIPTION_7_2_19}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-7.2.19
+            attachments:
+              - "./attachments/qemu-7.2.19.tar.xz"
+              - "./attachments/qemu-7.2.19.tar.xz.sha256"
+
+        # QEMU 8.0.0
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-8.0.0.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_8_0_0
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-8.0.0
+            description: ${TAG_DESCRIPTION_8_0_0}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-8.0.0
+            attachments:
+              - "./attachments/qemu-8.0.0.tar.xz"
+              - "./attachments/qemu-8.0.0.tar.xz.sha256"
+
+        # QEMU 8.2.10
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-8.2.10.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_8_2_10
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-8.2.10
+            description: ${TAG_DESCRIPTION_8_2_10}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-8.2.10
+            attachments:
+              - "./attachments/qemu-8.2.10.tar.xz"
+              - "./attachments/qemu-8.2.10.tar.xz.sha256"
+
+        # QEMU 9.0.0
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-9.0.0.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_9_0_0
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-9.0.0
+            description: ${TAG_DESCRIPTION_9_0_0}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-9.0.0
+            attachments:
+              - "./attachments/qemu-9.0.0.tar.xz"
+              - "./attachments/qemu-9.0.0.tar.xz.sha256"
+
+        # QEMU 10.0.3
+        - name: 生成相应的描述
+          script: cat ./attachments/qemu-10.0.3.tar.xz.sha256
+          exports:
+            info: TAG_DESCRIPTION_10_0_3
+        - name: 创建 release
+          type: git:release
+          options:
+            overlying: true
+            tag: qemu-10.0.3
+            description: ${TAG_DESCRIPTION_10_0_3}
+        - name: release 上传附件
+          image: cnbcool/attachments:latest
+          settings:
+            tag: qemu-10.0.3
+            attachments:
+              - "./attachments/qemu-10.0.3.tar.xz"
+              - "./attachments/qemu-10.0.3.tar.xz.sha256"
