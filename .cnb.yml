@@ -82,19 +82,27 @@ main:
           script: |
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=7.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.0.0-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.0.0-noble
-
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=7.2.19 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.2.19-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.2.19-noble
-
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=8.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.0.0-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.0.0-noble
-
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=8.2.10 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.2.10-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.2.10-noble
-
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=9.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-9.0.0-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-9.0.0-noble
-
             docker build -f qemu/Dockerfile.noble --build-arg QEMU_VER=10.0.3 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-10.0.3-noble .
             docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-10.0.3-noble
+
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=7.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.0.0-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.0.0-jammy
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=7.2.19 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.2.19-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-7.2.19-jammy
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=8.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.0.0-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.0.0-jammy
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=8.2.10 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.2.10-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-8.2.10-jammy
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=9.0.0 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-9.0.0-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-9.0.0-jammy
+            docker build -f qemu/Dockerfile.jammy --build-arg QEMU_VER=10.0.3 -t docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-10.0.3-jammy .
+            docker push docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-10.0.3-jammy
 
