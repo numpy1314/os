@@ -1,52 +1,57 @@
+# ========== QEMU ==========
 ARG QEMU_VER=7.0.0
 FROM docker.cnb.cool/prevailna/learning-docker/project-3-env:qemu-${QEMU_VER}-jammy AS qemu_stage
 
+# ========== Rust ==========
+FROM docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.83.0-nightly-20240904-jammy AS rust_stage
+RUN rustup component add rust-src llvm-tools rustfmt clippy --toolchain nightly-2024-09-04 \
+    && rustup target add \
+        x86_64-unknown-none \
+        riscv64gc-unknown-none-elf \
+        aarch64-unknown-none \
+        aarch64-unknown-none-softfloat \
+        --toolchain nightly-2024-09-04 \
+    && cargo install cargo-binutils --locked
 
-FROM ubuntu:22.04 AS builder
+# ========== RISC-V musl 工具链阶段 ==========
+FROM ubuntu:jammy AS riscv64_stage
 ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /opt/musl
+RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends wget ca-certificates \
+    && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/* \
+    && wget -q https://cnb.cool/prevailna/learning-docker/project-3-env/-/releases/download/musl/riscv64-linux-musl-cross.tgz \
+    && tar zxf riscv64-linux-musl-cross.tgz \
+    && rm riscv64-linux-musl-cross.tgz
 
-RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-        wget ca-certificates \
-    && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/*
-
-RUN set -eux; \
-    wget -q https://cnb.cool/prevailna/learning-docker/project-3-env/-/releases/download/musl/riscv64-linux-musl-cross.tgz & \
-    wait; \
-    for archive in *.tgz; do \
-        tar zxf "$archive"; \
-    done; \
-    rm *.tgz
-
-
-FROM ubuntu:22.04 AS runner
+# ========== builder ==========
+FROM ubuntu:jammy AS builder
 ENV DEBIAN_FRONTEND=noninteractive
-ARG RUSTUP_HOME=/usr/local/rustup
-ARG CARGO_HOME=/usr/local/cargo
-ARG QEMU_VER=7.0.0
-
-COPY --from=qemu_stage /usr/local/ /usr/local/
-COPY --from=builder /opt/musl /opt/musl
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy $RUSTUP_HOME $RUSTUP_HOME
-COPY --from=docker.cnb.cool/prevailna/learning-docker/project-3-env:rust1.88.0-jammy $CARGO_HOME $CARGO_HOME
-
-RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-        build-essential libclang-dev libssl-dev pkg-config \
+RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential libclang-dev libssl-dev pkg-config ca-certificates \
         libglib2.0-dev zlib1g-dev libfdt-dev libpixman-1-dev \
-        dosfstools libz-dev sudo ca-certificates xxd mtools \
-        binutils-riscv64-unknown-elf device-tree-compiler \
+        dosfstools sudo xxd mtools \
     && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /root/.cargo
+
+# ========== runner ==========
+FROM builder AS runner
+ARG RUSTUP_HOME=/usr/local/rustup
+ARG CARGO_HOME=/usr/local/cargo
+
+COPY --from=riscv64_stage /opt/musl /opt/musl
+COPY --from=qemu_stage /usr/local/ /usr/local/
+COPY --from=rust_stage ${RUSTUP_HOME} ${RUSTUP_HOME}
+COPY --from=rust_stage ${CARGO_HOME} ${CARGO_HOME}
 
 COPY config.toml /root/.cargo/config.toml
 COPY 03-oscamp-arceos/autograding.sh /bin/autograding.sh
 
-ENV RUSTUP_HOME=/usr/local/rustup \
-    CARGO_HOME=/usr/local/cargo \
+ENV RUSTUP_HOME=${RUSTUP_HOME} \
+    CARGO_HOME=${CARGO_HOME} \
     RUST_BACKTRACE=1 \
     CARGO_INCREMENTAL=1 \
     RUSTUP_DIST_SERVER="https://rsproxy.cn" \
@@ -54,10 +59,10 @@ ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HTTP_MULTIPLEXING="false" \
     PATH="/usr/local/cargo/bin:/opt/musl/riscv64-linux-musl-cross/bin:$PATH"
 
-RUN . /usr/local/cargo/env && \
-    chmod +x /bin/autograding.sh && \
-    qemu-system-riscv64 --version && \
-    rustc --version && \
-    cargo --version
+RUN . /usr/local/cargo/env \
+    && chmod +x /bin/autograding.sh \
+    && qemu-system-riscv64 --version \
+    && rustc --version \
+    && cargo --version
 
-WORKDIR /mnt/
+WORKDIR /mnt
