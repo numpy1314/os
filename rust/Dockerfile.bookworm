@@ -1,12 +1,11 @@
 FROM debian:bookworm
 
 ARG RUST_VER=1.88.0
-
 ENV DEBIAN_FRONTEND=noninteractive \
     RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     PATH=/usr/local/cargo/bin:$PATH \
-    RUST_VERSION=$RUST_VER \
+    RUST_VERSION=${RUST_VER} \
     RUST_BACKTRACE=1 \
     CARGO_INCREMENTAL=1 \
     RUSTUP_DIST_SERVER="https://rsproxy.cn" \
@@ -21,22 +20,16 @@ RUN sed -i "s@http://deb.debian.org/debian@http://mirrors.cloud.tencent.com/debi
         build-essential \
         pkg-config \
         libssl-dev \
-    && apt-get clean autoclean \
-    && apt-get autoremove --purge -y \
-    && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /root/.cargo
+    && apt-get clean && apt-get autoclean && apt-get autoremove --purge -y \
+    && rm -rf /var/lib/apt/lists/*
 
+RUN mkdir -p /root/.cargo
 COPY config.toml /root/.cargo/config.toml
 
 RUN set -eux; \
-    curl --proto '=https' --tlsv1.2 -sSf https://rsproxy.cn/rustup-init.sh -o rustup-init && \
-    chmod +x rustup-init && \
-    ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION && \
-    rm rustup-init && \
-    chmod -R a+w $RUSTUP_HOME $CARGO_HOME && \
-    . /usr/local/cargo/env && \
-    cargo install cargo-binutils --locked && \
-    rustup default $RUST_VERSION
+    curl --proto '=https' --tlsv1.2 -sSf https://rsproxy.cn/rustup-init.sh | \
+        sh -s -- -y --no-modify-path --profile minimal --default-toolchain ${RUST_VERSION} && \
+    chmod -R a+w "${RUSTUP_HOME}" "${CARGO_HOME}"
 
 RUN rustc --version && cargo --version && rustup --version
 
