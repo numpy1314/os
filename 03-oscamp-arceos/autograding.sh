@@ -8,6 +8,8 @@ SUMMARY_FILE=".cnb/result/summary.json"
 echo "rustc version: $(rustc --version)"
 echo "cargo version: $(cargo --version)"
 echo "qemu version: $(qemu-system-riscv64 --version)"
+echo "OS: $(grep '^PRETTY_NAME=' /etc/os-release | cut -d= -f2- | tr -d '"')"
+echo "Kernel: $(uname -srmo)"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
