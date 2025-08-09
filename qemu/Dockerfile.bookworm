@@ -1,0 +1,29 @@
+FROM debian:bookworm AS base
+RUN sed -i "s@http://deb.debian.org/debian@http://mirrors.cloud.tencent.com/debian@g" /etc/apt/sources.list.d/debian.sources && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+        curl wget ssh git tmux python3 ca-certificates build-essential jq \
+        libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev ninja-build  \
+    && apt-get clean && apt-get autoremove --purge -y && rm -rf /var/lib/apt/lists/*
+
+
+FROM base AS build-qemu
+ARG QEMU_VER=7.0.0
+# WORKDIR /root
+# RUN git clone https://mirrors.tuna.tsinghua.edu.cn/git/qemu.git -b v${QEMU_VER} --depth 1 && \
+#     cd qemu && \
+#     ./configure --target-list=riscv64-softmmu,riscv64-linux-user && \
+#     make -j$(nproc) && \
+#     make install && \
+#     cd .. && \
+#     rm -rf qemu && \
+#     mkdir -p /root/.cargo
+RUN wget -q https://cnb.cool/prevailna/learning-docker/project-3-env/-/releases/download/qemu-${QEMU_VER}/qemu-${QEMU_VER}.tar.xz -O "$TEMP_DIR/qemu-$QEMU_VER.tar.xz" \
+    && tar xJf "$TEMP_DIR/qemu-$QEMU_VER.tar.xz" \
+    && cd qemu-$QEMU_VER \
+    && ./configure --target-list=riscv64-softmmu,riscv64-linux-user \
+    && make -j$(nproc) \
+    && make install \
+    && cd .. \
+    && rm $TEMP_DIR/qemu-$QEMU_VER.tar.xz \
+    && rm -rf qemu-$QEMU_VER
