@@ -19,7 +19,7 @@ ARG QEMU_VER=7.0.0
 #     cd .. && \
 #     rm -rf qemu && \
 #     mkdir -p /root/.cargo
-RUN wget https://cnb.cool/prevailna/learning-docker/project-3-env/-/releases/download/qemu-${QEMU_VER}/qemu-${QEMU_VER}.tar.xz -O "$TEMP_DIR/qemu-$QEMU_VER.tar.xz" \
+RUN wget -q https://cnb.cool/prevailna/learning-docker/project-3-env/-/releases/download/qemu-${QEMU_VER}/qemu-${QEMU_VER}.tar.xz -O "$TEMP_DIR/qemu-$QEMU_VER.tar.xz" \
     && tar xJf "$TEMP_DIR/qemu-$QEMU_VER.tar.xz" \
     && cd qemu-$QEMU_VER \
     && ./configure --target-list=riscv64-softmmu,riscv64-linux-user \
